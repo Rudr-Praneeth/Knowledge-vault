@@ -127,7 +127,3 @@ Immutability does not guarantee hashability.
 An immutable object may still be unhashable if it lacks a valid __hash__() method.
 
 # END
-
-```python
-
-```

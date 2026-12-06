@@ -63,29 +63,29 @@ Chapters:
 - [x] Iteration
 - [x] Nested structures
 - [x] Hashing
-- [ ] Membership testing
-- [ ] Copying
-- [ ] Shallow vs deep copy
-- [ ] Choosing the right data structure
-- [ ] Time complexity of common operations
+- [x] Membership testing
+- [x] Copying
+- [x] Shallow vs deep copy
+- [x] Choosing the right data structure
+- [x] Time complexity of common operations
 This module is **huge** because Python mastery depends heavily on data modeling.
 
 ## Module 4 — Functions
 **Goal:** Think in reusable abstractions.
 Chapters:
-- [ ] Defining functions
-- [ ] Parameters
-- [ ] Return values
-- [ ] Positional arguments
-- [ ] Keyword arguments
-- [ ] Default arguments
-- [ ] `*args`
-- [ ] `**kwargs`
-- [ ] Positional-only parameters
-- [ ] Keyword-only parameters
-- [ ] Scope
-- [ ] LEGB
-- [ ] Closures
+- [x] Defining functions
+- [x] Parameters
+- [x] Return values
+- [x] Positional arguments
+- [x] Keyword arguments
+- [x] Default arguments
+- [x] `*args`
+- [x] `**kwargs`
+- [x] Positional-only parameters
+- [x] Keyword-only parameters
+- [x] Scope
+- [x] LEGB
+- [x] Closures
 - [ ] Recursion
 - [ ] First-class functions
 - [ ] Higher-order functions

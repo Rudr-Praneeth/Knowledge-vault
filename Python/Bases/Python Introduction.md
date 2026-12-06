@@ -1,4 +1,4 @@
-# Python Introduction
+	# Python Introduction
 TAGS: #Python 
 BUILT-ON: - 
 ENABLES: - 
@@ -79,10 +79,22 @@ F -->|Runtime Failure| G[Runtime Exception]
 ```
 
 ## Bytecode Caching 
-- `__pycache__` folders containing `.pyc` files are generated for module files during the first import into the `flow/main` file when the main file is ran. These `.pyc` files contain bytecode of the respective module file caches for reusing instead of compiling the module files over and over again.
-- The `.pyc` still contains Python bytecode, which requires an appropriate Python runtime to execute.
-- For `.pyc` invalidation, CPython supports different strategies. In particular, cached bytecode can be validated using **source metadata such as modification time and size**, or using a **hash-based** invalidation mode. So the general principle is:
-	  CPython must determine whether the cached bytecode is still valid for the current source before reusing it. 
+- `__pycache__` folders containing `.pyc` files are generated for module files during the first import into the `flow/main` file when the main file is ran. These `.pyc` files contain bytecode of the respective module file caches for reusing instead of compiling the module files over and over again. The `.pyc` still contains Python bytecode, which requires an appropriate Python runtime to execute.
+- The main script is compiled in memory on every run and never cached, because the cache only pays off for code that gets loaded repeatedly. A script usually runs once per launch, and you edit it often. Modules get imported again and again by many scripts, so skipping their compilation saves real startup time. Caching the main script wouldn't speed up anything meaningful, since its compile cost is small and it's the file you change most.
+- Hash-based invalidation is a method of validating cached `.pyc` bytecode by comparing a hash stored in the `.pyc` header with the hash of the current source file. However, whether this comparison actually happens during import depends on the invalidation mode recorded in the `.pyc` header and the interpreter's checking policy.
+	- Checked-hash mode: Source hash is checked during import.
+	- Unchecked-hash mode: Source hash is not normally checked during import.
+	- Timestamp mode: Source modification time and size are checked.
+
+| Mode             | Validation behaviour                                                       |
+| ---------------- | -------------------------------------------------------------------------- |
+| `TIMESTAMP`      | Compares source file modification timestamp and size with cached metadata. |
+| `CHECKED_HASH`   | Hashes source contents and compares the hash with the `.pyc` header.       |
+| `UNCHECKED_HASH` | Does not normally hash-check the source; assumes the cache is valid.       |
+
+>utils.py becomes utils.cpython-312.pyc, assuming Python 3.12. The tag encodes the implementation and the version, so different Python versions keep separate caches side by side.
+
+
 
 ## Python Versioning
 A Python version identifies a particular release of the Python language and its implementation. 
@@ -113,7 +125,19 @@ Projects can have different:
 
 #### PYTHON ENVIRONMENT
 A virtual environment is an isolated Python environment associated with a particular Python interpreter, with its own environment-specific packages and executable setup. Activation changes which **environment's tools your shell resolves by default**.
-~={purple}CREATION=~: `python -m env <ENVIRONMENT_NAME>`
+A `venv` usually consists of:
+- **Python executable:** A reference or copy of the base Python interpreter.
+- **Configuration file (**`pyvenv.cfg`**):** Tells Python which base installation it uses.
+- **Packages folder:** Stores libraries installed specifically for that environment.
+- **Scripts folder:** Contains commands and executables used by the environment.
+**Working of Python Virtual Environments**:
+- Activation prepends the environments executable directory to the PATH 
+- Creates an environment variable named VIRTUAL_ENV (The environment variable helps python executable and tools identify the active environment). 
+- Usually updates the shell prompt (example: C:\Project → (.venv) C:\Project>). 
+- Enables commands such as python and pip to resolve to the environment's executables.
+~={purple}CREATION=~: 
+- `python -m venv <ENVIRONMENT_NAME>`
+- `python3.12 -m venv <ENVIRONMENT_NAME>`
 ~={purple}ACTIVATION=~: 
 - Windows: `source ENVIRONMENT_NAME/Scripts/activate` 
 - Linux: `source ENVIRONMENT_NAME/bin/activate`
@@ -122,13 +146,28 @@ A virtual environment is an isolated Python environment associated with a partic
 - Delete the ENVIRONMENT_NAME Folder 
 - Windows:`rmdir /s /q ENVIRONMENT_NAME`
 - Linux/MacOS: `rm -rf ENVIRONMENT_NAME`
+~={purple}***WORKING***=~: 
+1. Activation: Running `source /project/.venv/bin/activate` modifies the current shell environment.
+2. PATH modification: The venv's `bin` directory is prepended to `PATH`.
+3. Python selection: When you type `python`, the shell finds `/project/.venv/bin/python` first.
+4. Interpreter startup: Python detects the venv through `pyvenv.cfg`.
+5. Package access: Python adds the venv's `site-packages` to `sys.path`.
+6. Import: When you run `import requests`, Python searches `sys.path` and loads the package from the venv.
+
+- Activation controls which Python executable the shell finds.
+- PATH controls executable lookup.
+- pyvenv.cfg helps Python identify and configure the virtual environment.
+- sys.path controls where Python searches for importable modules.
+
 >~={purple}NOTE=~:
->If a project is needed to use a specific version of Python we install that version of Python on the system and create a virtual environment and select the desired python interpreter/environment this overrides the PATH lookup by placing the environment's Python executable earlier in command resolution, so python resolves to the environment's interpreter rather than the system/default one.
+>If a project is needed to use a specific version of Python we install that version of Python on the system and create a virtual environment.
 >
 >Python and Python3 commands may not point to the same python executable because `python` and `python3` are **commands whose resolution depends on the system configuration**. 
 >This is because historically python3 command was introduced to distinguish from python which was pointing python generation 2 on older computers. So historically these commands coexisted and can point to different python executables. In a broader sense today in most of the systems python and python3 point to the same python3 interpreter (not necessarily the same executable version)
 
-#### Python Terminal Commands 
+#### PYTHON VERSION INSTALLATION & MANAGEMENT
+
+#### PYTHON TERMINAL COMMANDS 
 Below are few Python Terminal commands worth checking out:
 - `python --version`: Tells us the version of Python executable in use.
 - `where python`: Tells us the interpreter location of the Python executable in use (Particularly useful when multiple environments co-exist on a machine)
@@ -154,6 +193,9 @@ The different ways in which we can organise/run code are as below:
 #### Packages
 - A package organizes related modules into a larger importable structure.
 - A package is a collection of logically similar modules designed to complete a particular task.
+- A Python package is a module that provides a `__path__` attribute, allowing Python's import system to search for submodules and subpackages within it.
+	- **Regular package:** Typically a directory containing an `__init__.py` file.
+	- **Namespace package:** Can exist without an `__init__.py` file; Python can combine multiple directory locations into one package.
 
 #### Editors, IDE & Terminals
  - ~={purple}EDITORS=~: A text editor primarily helps you write and modify source code.
@@ -204,6 +246,7 @@ A debugger gives you tools to observe execution:
 - stepping
 - watches
 - exception information
+
 
 
 # END

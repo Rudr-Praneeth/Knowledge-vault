@@ -28,3 +28,32 @@ Choose a set when:
 
 # Key Background Knowledge
 ## [[Hashing]]
+## [[Object Copies]]
+
+### ~={purple}***Key Concepts***=~
+~={cyan}***Indexing***=~: 
+Indexing is the process of accessing an individual element in a collection using its position.
+~={cyan}***Slicing***=~:
+Slicing retrieves a portion of a sequence from a collection/sequence using its position.
+Slicing creates a new sequence object for lists, tuples and strings. For a list, slicing creates a shallow copy. The direction of traversal depends on the step.
+- Positive step: traverse forward.
+- Negative step: traverse backward.
+~={cyan}***Iteration***=~:
+Iteration is the process of accessing elements of a collection one at a time, usually to perform an operation on each element. 
+Conceptually, Python:
+1. Obtains the next element.
+2. Assigns it to `loop variable`.
+3. Executes the loop body.
+4. Repeats until no elements remain.
+ITERATION TECHNIQUES:
+- `zip()`: 
+  `zip()` allows us to process corresponding elements from multiple iterables together.
+  ```python
+  for ITEM_1, ITEM_2 in zip(ITERABLE_1, ITERABLE_2):
+	  WORK()
+
+  for LIST_ITEM, STRING_ITEM in zip(LIST, STRING):
+	  WORK()
+  ```
+- `enumerate()`: 
+  enumerate allows us to process iterable elements along with their index.

@@ -192,17 +192,6 @@ match request:
         print("Other request")
 ```
 
-#### DESIGNING READABLE CODE 
-
-| Situation                                        | Usually a good choice                           |
-| ------------------------------------------------ | ----------------------------------------------- |
-| A simple yes/no decision                         | `if` / `else`                                   |
-| Several ordered conditions or ranges             | `if` / `elif` / `else`                          |
-| A few distinct literal values                    | `match` or `if`/`elif`                          |
-| Different structured input shapes                | `match` with structural patterns                |
-| A recognized pattern needing extra validation    | A guarded `case`                                |
-| A condition that should stop invalid input early | A guard clause using `if` and possibly `return` |
-
 ## Loops
 A loop repeats a block of code until either the values provided by an iterable exhaust or a condition turns invalid.
 Sometimes the user decides when to finish by entering a special value called a sentinel.

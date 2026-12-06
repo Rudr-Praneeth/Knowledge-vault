@@ -6,7 +6,7 @@ views:
     name: Table
     filters:
       and:
-        - '!file.path.contains("Buffer")'
+        - file.folder == "Data Structures/Concepts"
         - file.ext != "base"
     sort:
       - property: file.ctime

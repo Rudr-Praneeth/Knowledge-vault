@@ -13,7 +13,7 @@ Characteristics of Algorithm:
 - Correctness
 - Definiteness
 Data structures manage how data is stored and accessed. Algorithms focus on processing this data.
-Multiple algorithms can solve **the same problem** while requiring radically different amounts of computational resources hence analysis of algorithms is essential to ensure the most efficient is used to solve a given problem.  
+Multiple algorithms can solve **the same problem** while requiring radically different amounts of computational resources hence analysis of algorithms is essential to ensure the most efficient solution based on the constraints is adopted.  
 
 ### FUNDAMENTALS
 - MATHEMATICS FUNDAMENTALS: [[Mathematics Fundamentals]] 

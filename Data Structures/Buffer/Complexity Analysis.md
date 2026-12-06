@@ -74,7 +74,38 @@ $$
 - Any exponential function grows faster than any polynomial function.
   For example, $n^{100} < 2^n$
 
+## Space Complexity
+Space complexity measures how memory consumption grows as the input size grows.
+~={purple}**Total Space**=~: Total space considers the memory occupied by the input, the output, and the additional memory required while the algorithm executes.
+Memory used by an algorithm:
+1. ***Input space***
+   Memory occupied by the data supplied to the algorithm.
+2. ***Auxiliary space***
+   Additional working memory created or used by the algorithm, excluding the input and usually excluding the returned output.
+3. ***Output space***
+   Memory required to store the result produced by the algorithm.
+$\boxed{ \text{Total Space} = \text{Input Space} + \text{Auxiliary Space} + \text{Output Space} }$
+
+A call frame (also called a stack frame) is a block of memory associated with an individual function call.
+It typically stores information such as:
+- Function arguments and parameters.
+- Local variables
+- Return address or information about where execution should resume
+- Saved execution state and other bookkeeping information
+Call frames are stored on a memory structure called the call stack.
+When a function is called, a new call frame is pushed onto the stack. When that function returns, its call frame is popped from the stack. Each recursive call creates a new call frame because the program must preserve the information needed to resume the previous function call after the recursive call returns.
+Therefore, recursion consumes stack memory.
+Sequential recursive calls made by the same function generally do not coexist as active child calls on the stack if the first call must return before the second call begins. However, the parent function's call frame remains active while waiting for each recursive call to complete. Therefore, although two sequential child calls do not overlap, their parent call and the currently executing child call do coexist on the stack. In branching recursion, multiple recursive calls are generally executed sequentially, but the parent call remains active until all required recursive calls have returned.
+
+## Amortised Analysis
+Amortized analysis is a method of analysing the average cost per operation over a sequence of operations in the worst-case sequence of operations. It guarantees that the total cost of a sequence of `m` operations is bounded, even if some individual operations are expensive.
+More precisely, if a sequence of \(m\) operations has total cost \(T(m)\), then its amortized cost per operation is bounded by: $\frac{T(m)}{m}$. 
+**Worst-case**; Maximum time a single operation can take.
+**Average-case**: Expected time for an operation across possible inputs, based on an assumed input distribution.
+**Amortized**: Average cost per operation over a sequence of operations, including occasional expensive operations.
+
 ---
+
 # Calculating Complexity Analysis
 ## Analysing Loops
 ~={purple}***Stepping Linear Loops***=~: Stepping Linear Loops are single loops which run for `n` or $\frac {n} {c}$ steps where c is the constant for step. The asymptotic tight bound for this is usually Θ(n).
@@ -134,39 +165,144 @@ Total non-recursive work at that level: $a^j f\left(\frac{n}{b^j}\right)$
   ```
 - Each active call consumes stack-related memory. Memoization can remove repeated computation, but it does not necessarily reduce recursion depth. An iterative implementation may avoid recursion-stack costs.
 
-## Space Complexity
-Space complexity measures how memory consumption grows as the input size grows.
-~={purple}**Total Space**=~: Total space considers the memory occupied by the input, the output, and the additional memory required while the algorithm executes.
-Memory used by an algorithm:
-1. ***Input space***
-   Memory occupied by the data supplied to the algorithm.
-2. ***Auxiliary space***
-   Additional working memory created or used by the algorithm, excluding the input and usually excluding the returned output.
-3. ***Output space***
-   Memory required to store the result produced by the algorithm.
-$\boxed{ \text{Total Space} = \text{Input Space} + \text{Auxiliary Space} + \text{Output Space} }$
+---
+# Constraint Reading
+## Constraints
+Constraints are restrictions on input, output and operations of a problem. 
+A problem can be solved in multiple ways each using radically different amount of computational resources. Selecting an appropriate solution for a problem depends up on  problem's constrains. 
 
+|  Constraint  | Represents                               |
+| :----------: | :--------------------------------------- |
+|      n       | Range of input size                      |
+|    a\[i\]    | Range of Value                           |
+|      k       | Range of Secondary parameter             |
+|      V       | Number of Vertices in graph              |
+|      E       | Number of Edges in graph                 |
+|      q       | Number of Queries                        |
+|  sum(nums)   | Potential magnitude of aggregated values |
+| memory limit | -                                        |
+|  time limit  | -                                        |
+
+#### Constraint Ceiling
+Constraint ceiling represents the maximum algorithmic growth rate an input constraints and executing environment can handle.
+
+| Maximum `n`              | Roughly feasible complexity   |
+| ------------------------ | ----------------------------- |
+| $n\leq 10\text{–}12$     | $O(n!)$, $O(2^n\cdot n)$      |
+| $n\leq 20\text{–}22$     | $O(2^n)$                      |
+| $n\leq 400\text{–}500$   | $O(n^3)$                      |
+| $n\leq 5,000$            | $O(n^2)$                      |
+| $n\leq 10^5\text{–}10^6$ | $O(n\log n)$                  |
+| $n\leq 10^7\text{–}10^8$ | $O(n)$ with simple operations |
+| $n\geq 10^9$             | $O(\log n)$ or $O(\sqrt n)$   |
+#### Constrains to Eliminate Approaches
+- Eliminate brute force
+- Eliminate approaches with nested loops
+- Eliminate approaches based on recursion
+- Eliminate approaches based on memory constraints
+- Eliminate approaches based on value range
+- Eliminating approaches based on combined complexity
+
+#### Constrains as Algorithmic Clues
+- Very small input size `n`
+  small input sizes may allow:
+	- Subset enumeration.
+	- Bitmask techniques.
+	- Backtracking.
+	- Exhaustive search.
+	- Permutation enumeration for sufficiently small inputs.
+	- Exponential dynamic programming.
+- Very large input size `n`
+  Possible directions include:
+	- Hash-based lookup.
+	- Sorting.
+	- Two pointers when structural conditions permit.
+	- Prefix sums.
+	- Binary search.
+	- Linear scans.
+	- Sliding windows when the required conditions permit them.
+	- Efficient graph traversal.
+- Very large values but small Input size
+  Possible directions include:
+	- Value-independent approaches.
+	- Hashing.
+	- Bit manipulation where appropriate.
+	- Mathematical properties.
+	- Meet-in-the-middle.
+	- Enumerating combinations of indices rather than values.
+- Small value but large Input size
+  Possible solutions include:
+	- Value-based approaches (Memory efficient)
+	- Frequency-lists
+- Graph Density
+  Graph problems have two major input dimensions:
+	- \(V\): number of vertices.
+	- \(E\): number of edges.
+	Sparse graph
+		A sparse graph has relatively few edges compared with the maximum possible number. An adjacency list is often appropriate.
+		Space: O(V+E)
+		A heap-based shortest-path algorithm for nonnegative weights commonly runs in: O((V+E)\log V)	
+	Dense graph
+		When the graph contains a large fraction of possible edges, an adjacency matrix may be practical.
+		For dense graphs, an O(V^2) algorithm may be competitive or preferable to a heap-based alternative.
+
+## Advanced Constraint Analysis
+~={purple}***Multiple Test Cases***=~: 
+$$
+\begin{aligned}
+C_1 \le n \le C_2 \\
+T_1 \le T \le T_2
+\end{aligned}
+$$
+A common mistake is assuming the algorithm only needs to handle $C_2$ elements in the worst-case. Worst-case to handle is $T_2 \times C_2$ elements i.e. $C_2$ inputs across all $T_2$ test-cases. 
+
+~={purple}***Sum of input size across Test Cases***=~:
+The total input size is bounded where the total number of inputs across all the inputs are specified explicitly. Thus calculating the constraint ceiling effectively without relying on case analysis. 
+
+~={purple}***Outputs can impose lower-bounds***=~:
+Sometimes the problem itself requires an enormous output. In such cases, Even a theoretically optimal algorithm cannot avoid the cost of producing the required output. Thereby imposing an lower-bound on the algorithm.
+This is an important distinction:
+- Sometimes an expensive algorithm is inefficient because it performs unnecessary work.
+- Sometimes the problem itself requires an enormous output.
+In the second case, there may be no optimised/more efficient solution that does the work. 
+
+~={purple}***Constraints can reveal mathematical structure***=~:
+The large input constraint tells you that a direct simulation is probably not the intended direction.
+Look for:
+- Arithmetic formulas.
+- Number-theoretic properties.
+- Modular arithmetic
+- Binary search.
+- Mathematical bounds.
+- Closed-form expressions.
+Large constraints do not automatically imply a mathematical solution, but they should make you question whether iteration is necessary.
+
+~={purple}***Time-space trade-offs***=~:
 This is the space-time tradeoff:
 - Sometimes we use more memory to improve speed.
 - Sometimes we use more computation to reduce memory.
 - The right decision depends on constraints.
-A call frame (also called a stack frame) is a block of memory associated with an individual function call.
-It typically stores information such as:
-- Function arguments and parameters.
-- Local variables
-- Return address or information about where execution should resume
-- Saved execution state and other bookkeeping information
-Call frames are stored on a memory structure called the call stack.
-When a function is called, a new call frame is pushed onto the stack. When that function returns, its call frame is popped from the stack. Each recursive call creates a new call frame because the program must preserve the information needed to resume the previous function call after the recursive call returns.
-Therefore, recursion consumes stack memory.
-Sequential recursive calls made by the same function generally do not coexist as active child calls on the stack if the first call must return before the second call begins. However, the parent function's call frame remains active while waiting for each recursive call to complete. Therefore, although two sequential child calls do not overlap, their parent call and the currently executing child call do coexist on the stack. In branching recursion, multiple recursive calls are generally executed sequentially, but the parent call remains active until all required recursive calls have returned.
 
-## Amortised Analysis
-Amortized analysis is a method of analysing the average cost per operation over a sequence of operations in the worst-case sequence of operations. It guarantees that the total cost of a sequence of `m` operations is bounded, even if some individual operations are expensive.
-More precisely, if a sequence of \(m\) operations has total cost \(T(m)\), then its amortized cost per operation is bounded by: $\frac{T(m)}{m}$. 
-**Worst-case**; Maximum time a single operation can take.
-**Average-case**: Expected time for an operation across possible inputs, based on an assumed input distribution.
-**Amortized**: Average cost per operation over a sequence of operations, including occasional expensive operations.
+~={purple}***Adversial Inputs***=~:
+Algorithms must me analysed for edge-cases, stress testing with maximum constraints, duplicates, sorted input, reverse-sorted input, all-equal input, random input, and adversarial cases.
+
+## Constraint-first Problem-solving Framework
+1. **Identify the input dimensions**
+    Find `n`, `m`, `q`, `V`, `E`, value ranges, and number of test cases.
+2. **Identify maximum values**
+    Never calculate complexity using only the sample input.
+3. **Determine the approximate complexity ceiling**
+    Decide whether quadratic, linearithmic, linear, or logarithmic processing is appropriate.
+4. **Construct a brute-force solution**
+    Establish the simplest correct approach.
+5. **Calculate its actual complexity**
+    Include hidden operations, sorting, copying, nested searches, and recursion.
+6. **Eliminate infeasible approaches**
+    Reject approaches that exceed time or memory constraints.
+7. **Inspect structural clues**
+    Look for sortedness, bounded values, repeated queries, graph density, and other exploitable properties.
+8. **Generate and validate candidate algorithms**
+    Derive an approach, establish correctness, and verify its time and space complexity.
 
 
 ---

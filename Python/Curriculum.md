@@ -86,13 +86,13 @@ Chapters:
 - [x] Scope
 - [x] LEGB
 - [x] Closures
-- [ ] Recursion
-- [ ] First-class functions
-- [ ] Higher-order functions
-- [ ] Lambda
-- [ ] Function annotations
-- [ ] Docstrings
-- [ ] Designing good APIs
+- [x] Recursion
+- [x] First-class functions
+- [x] Higher-order functions
+- [x] Lambda
+- [x] Function annotations
+- [x] Docstrings
+- [x] Designing good APIs
 
 ---
 # Phase II — Become a Real Python Programmer

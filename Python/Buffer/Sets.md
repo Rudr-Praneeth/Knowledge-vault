@@ -163,17 +163,17 @@ Sets are hash tables, so most operations are $O(1)$ **on average** and degrade t
 #### ~={purple}***Set Algebra (Mathematical Operations)***=~
 Sets model mathematical sets. Let `A = {1, 2, 3}` and `B = {3, 4}`.
 
-| Math Concept         | Operator | Method                           | Result for A, B  |
-| -------------------- | -------- | -------------------------------- | ---------------- |
-| Union                | `A \| B` | `A.union(B)`                     | `{1, 2, 3, 4}`   |
-| Intersection         | `A & B`  | `A.intersection(B)`              | `{3}`            |
-| Difference           | `A - B`  | `A.difference(B)`                | `{1, 2}`         |
-| Symmetric Difference | `A ^ B`  | `A.symmetric_difference(B)`      | `{1, 2, 4}`      |
-| Subset               | `A <= B` | `A.issubset(B)`                  | `False`          |
-| Proper Subset        | `A < B`  | none                             | `False`          |
-| Superset             | `A >= B` | `A.issuperset(B)`                | `False`          |
-| Proper Superset      | `A > B`  | none                             | `False`          |
-| Disjoint             | none     | `A.isdisjoint(B)`                | `False`          |
+| Math Concept         | Operator | Method                      | Result for A, B |
+| -------------------- | -------- | --------------------------- | --------------- |
+| Union                | `A \| B` | `A.union(B)`                | `{1, 2, 3, 4}`  |
+| Intersection         | `A & B`  | `A.intersection(B)`         | `{3}`           |
+| Difference           | `A - B`  | `A.difference(B)`           | `{1, 2}`        |
+| Symmetric Difference | `A ^ B`  | `A.symmetric_difference(B)` | `{1, 2, 4}`     |
+| Subset               | `A <= B` | `A.issubset(B)`             | `False`         |
+| Proper Subset        | `A < B`  | none                        | `False`         |
+| Superset             | `A >= B` | `A.issuperset(B)`           | `False`         |
+| Proper Superset      | `A > B`  | none                        | `False`         |
+| Disjoint             | none     | `A.isdisjoint(B)`           | `False`         |
 
 - A proper subset is a subset that is not equal to the other set.
 - The empty set is a subset of every set, and every set is a subset of itself.

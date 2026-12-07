@@ -22,6 +22,7 @@ def FUNCTION_NAME(PARAMS...):
 - `def`: Keyword used to declare functions
 - `FUNCTION_NAME`: Identifier assigned to the function
  Functions are treated as objects in Python with the type: <class 'function'>
+ When python encounters a function definition `def FUNCTION(params)`, It creates a function with name `FUNCTION` and stores it in memory. It also recognises params as a parameter and saves the indented code as python body. It however doesn't execute the function body until the function is called.   
 The `return` statement sends a value back to the function's caller and terminates that function's execution. Python implicitly returns `None` when a function finishes without executing a return statement.
 >A **sentinel value** is a special value used to represent a particular state or condition.
 
@@ -118,16 +119,58 @@ def FUNCTION(
     **kwargs
 ):
     WORK()
+
+#						 MINIMUM REQUIRED ARGUMENTS
+FUNCTION(
+	VALUE_1, # POSITION_ONLY 
+	VALUE_2, # REGULAR
+	KEYWORD_ONLY=VALUE_3 # KEYWORD_ONLY
+) 
+FUNCTION(
+	VALUE_1, # POSITION_ONLY 
+	REGULAR=VALUE_2, # REGULAR
+	KEYWORD_ONLY=VALUE_3 # KEYWORD_ONLY
+)
+	
+FUNCTION(
+	VALUE_1, # POSITION_ONLY 
+	VALUE_2, # REGULAR
+	KEYWORD_ONLY=VALUE_3 # KEYWORD_ONLY
+	VALUE_4, VALUE_5, # ARGS
+	KEYWORD_ONLY=VALUE_6, # KEYWORD_ONLY
+	OPTIONAL_KEYWORD=VALUE_7, # OPTIONAL_KEYWORD
+	NAME=VALUE # KWARGS
+)
+FUNCTION(
+	VALUE_1, # POSITION_ONLY 
+	REGULAR=VALUE_2, # REGULAR
+	KEYWORD_ONLY=VALUE_3 # KEYWORD_ONLY
+	VALUE_4, VALUE_5, # ARGS
+	KEYWORD_ONLY=VALUE_6, # KEYWORD_ONLY
+	# OPTIONAL_KEYWORD=VALUE_7,
+	NAME=VALUE # KWARGS
+)
+# TUPLE UNPACKING REPRESENTATION TO USE PARAMETER=DEFAULT 
+FUNCTION(
+	VALUE_1, # POSITION_ONLY 
+	VALUE_2, # REGULAR
+	#KEYWORD_ONLY=VALUE_3 
+	*(VALUE_4, VALUE_5), # ARGS
+	KEYWORD_ONLY=VALUE_6, # KEYWORD_ONLY
+	OPTIONAL_KEYWORD=VALUE_7, # OPTIONAL_KEYWORD
+	NAME=VALUE # KWARGS
+)
 ```
 
-# *Scope*
+# *Scope and Lifetime*
+## Scope
 **Scope** refers to the region of a program where a particular name can be accessed or referenced.
 - ~={yellow}***Local Variable***=~: A variable defined inside a function is generally local to that function. Without local scope, variables created in one function could accidentally interfere with variables in another function. Local scope provides isolation between function implementations.
-- ~={yellow}***Global Variable***=~: A variable defined at the module level is commonly called a global variable. This is because Python can resolve names from outside the function when no local binding shadows them. A global name is generally accessible throughout its module, subject to normal name-resolution rules.
+- ~={yellow}***Global Variable***=~: A variable defined at the module level is commonly called a global variable. Python can resolve names from outside the function when no local binding shadows them. A global name is generally accessible throughout its module.
 >The local variable **shadows** the global variable.
 >Shadowing means a name in a more immediate scope takes precedence over another binding with the same name in an outer scope.
 
-#### GLOBAL KEYWORD
+#### **Keyword**: `global` 
 The `global` keyword tells Python that a name used in the function should refer to the module-level global binding rather than creating a local binding through assignment.
 ```python
 def UPDATE():
@@ -139,22 +182,113 @@ print(VARIABLE)           # VALUE_1
 UPDATE()
 print(VARIABLE)           # VALUE_2
 ```
+Using `global` variable can create the module-level binding when executed, even if a name did not previously exist at module-level.
 
+#### Nested Functions and Keyword `nonlocal` 
+Python supports nested functions where a function is declared within the declaration of another function. The inner function can access a variable defined in its enclosing function whose scope is known as ***enclosing scope***. 
+`nonlocal` tells Python that a name refers to a binding in an enclosing function scope rather than a new local binding in the nested function.
+>Raises `SyntaxError` when no enclosing binding exists.
+```python
+def outer():
+    value = 10
+    def inner():
+        nonlocal value
+        value = 20
+    inner()
+    print(value)
+```
 
+#### Keyword Comparison: `global`, `nonlocal`
 
+| Feature   | `global`                                                                     | `nonlocal`                                                                                             |
+| --------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Refers to | Module-level binding                                                         | Enclosing function binding                                                                             |
+| Used in   | Functions                                                                    | Nested functions                                                                                       |
+| Modifies  | Global binding <br>Creates a module-level binding in case of missing binding | Existing enclosing binding<br>Doesn't create a enclosing-loop level binding in case of missing binding |
+>`global` targets the module-level namespace.
+>`nonlocal` targets an existing binding in an enclosing function scope.
 
+## Lifetime
+**Scope** describes where a name can be accessed.
+**Lifetime** describes how long the underlying object or state continues to exist.
 
+~={yellow}***Namespace***=~:
+A **namespace** is a mapping between names and the objects they refer to. Namespaces help Python distinguish between different variables that happen to share the same name.
+- Python provides the built-in `locals()` function. It returns a mapping representing the current local namespace.
+```python
+ GLOBAL = VALUE
+ def FUNCTION():
+	 LOCAL = VALUE
+	 # DECLARES ASSIGNMENTS TO `LOCAL_GLOBAL` REFER MODULE-LEVEL NAMESPACE
+	 global LOCAL_GLOBAL 
+	 #CREATES/UPDATES MODULE-LEVEL VARIABLE
+	 LOCAL_GLOBAL = VALUE 
+	 print(locals()) # {LOCAL: LOCAL}
+ 
+ print(globals()) # {GLOBAL: VALUE, LOCAL_GLOBAL: VALUE}
+```
 
+- Python also provides `globals()`. It returns the dictionary representing the current module's global namespace.
 
+## LEGB
+**LEGB** helps Python determine the variable/object a name references by describing Python's standard name-resolution strategy
+**Variable shadowing**: a name in a more immediate scope takes precedence over a name in an outer scope.
+![[Pasted image 20261206185417.png]]
+- A ***local variable*** is defined within the current function. Local scope is associated with a function invocation. Each invocation gets its own local execution environment.
+- An ***enclosed variable*** is a variable defined in an outer (enclosing) function and accessed by an inner (nested) function.
+- A ***global variable*** is a variable that is defined at the module-level. Global scope refers to the module-level namespace.
+- Python provides built-in names that are available without importing them individually.
+  You can inspect built-ins using:
+```python
+import builtins
 
+help(builtins.len)
+help(builtins.sum)
+help(builtins.max)
+```
+>One important nuance: class bodies create namespaces, but a class namespace is not an additional E in the LEGB rule for nested function closures.
 
+#### Error:`UnboundLocalError`
+This behavior is determined by Python's compile-time scope analysis, It is a Python error that occurs when a local variable is used before it has been assigned a value within a function.
 
+# Special Functions
+## Closures
+A **closure** is a function that retains access to variables from its enclosing lexical scope, even after the enclosing function has finished executing.
+```python
+def OUTER():
+	VARIABLE = VALUE
+	def CLOSURE():
+		WORK(VARIABLE)
+	return CLOSURE
 
+# RETURNED CLOSURE FUNCTION HAS TO NECESSARY ENCLOSING VARIABLE
+FUCTION = OUTER()               
+FUNCTION()        # PERFORMS OPERTIONS USING ENCLOSING VARIABLE
+```
+~={yellow}***Closure Execution Model***=~:
+- The Outer function executes and returns the inner function (accesses enclosing variable). 
+- Outer function finishes while returned function still has access to enclosing variable.
+- Inner Function (Closure) can execute multiple times performing relevant work using enclosing variable.
 
+~={yellow}***Multiple Independent Closures***=~:
+Each invocation of the outer function returns separate closures which have seperate environments. 
+```python
+def CREATE_INCREMENTER():
+	COUNT = 0
+	def INCREMENTER_FN():
+		nonlocal COUNT
+		COUNT += 1
+		return COUNT
+	return INCREMENTER_FN
 
-
-
-
+INCREMENTER_1 = INCREMENTER_FN()
+INCREMENTER_2 = INCREMENTER_FN()
+print(INCREMENTER_1()) #1
+print(INCREMENTER_1()) #2
+print(INCREMENTER_2()) #1
+print(INCREMENTER_1()) #3
+print(INCREMENTER_1()) #2
+```
 
 
 
@@ -166,3 +300,4 @@ print(VARIABLE)           # VALUE_2
 
 
 # END
+

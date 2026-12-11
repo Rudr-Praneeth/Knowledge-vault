@@ -166,6 +166,43 @@ A `venv` usually consists of:
 >This is because historically python3 command was introduced to distinguish from python which was pointing python generation 2 on older computers. So historically these commands coexisted and can point to different python executables. In a broader sense today in most of the systems python and python3 point to the same python3 interpreter (not necessarily the same executable version)
 
 #### PYTHON VERSION INSTALLATION & MANAGEMENT
+| Method                              | Platforms                          | Manages Python versions                           | Manages packages/venvs            | Best for                                 |
+| ----------------------------------- | ---------------------------------- | ------------------------------------------------- | --------------------------------- | ---------------------------------------- |
+| **uv**                              | Win/Mac/Linux                      | Yes (downloads builds)                            | Yes                               | Default choice for new setups            |
+| **pyenv**                           | Mac/Linux (`pyenv-win` on Windows) | Yes (compiles from source)                        | No (pair with `venv`)             | Many versions, shell-level switching     |
+| **Conda / Miniconda / Miniforge**   | Win/Mac/Linux                      | Yes                                               | Yes (incl. non-Python libs, CUDA) | Data science, ML stacks with native deps |
+| **Official installer (python.org)** | Win/Mac                            | One at a time per install (side-by-side possible) | No                                | Simple, single-version needs             |
+
+**UV**:
+A Rust written tool that acts as a replacement for ``pip``, ``pip-tools``, ``venv``, ``pyenv``, etc.
+Key Features of ``uv``:
+- Manages Python versions
+  ```bash
+  uv python install VERSION
+  uv python list    # Lists available versions
+  uv python pin VERSION # Writes .python-version in PROJECT
+  uv python find # Finds interpreter in use 
+  uv python uninstall
+  ```
+- Project workflow
+  ```bash
+  uv init PROJECT_NAME   # CREATES: pyproject.toml,.python-version,main.py
+  cd PROJECT_NAME
+  uv add <REQUIREMENT> # EDITS:pyproject.toml,updates uv.lock,installs into .venv
+  uv remove fastapi # REMOVES REQUIREMENT
+  uv sync                         # make .venv match uv.lock
+  uv lock --upgrade-package <PACKAGE>   # upgrade one package in the lock
+  uv run python main.py # runs inside the project env (auto-syncs first)
+  uv tree                         # dependency tree
+  uv build / uv publish           # package and publish to PyPI
+  ```
+
+| File/dir          | Purpose                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| `pyproject.toml`  | Declared dependencies and metadata                             |
+| `uv.lock`         | Exact resolved versions, cross-platform ("universal" lockfile) |
+| `.python-version` | Pinned interpreter version                                     |
+| `.venv/`          | The environment                                                |
 
 #### PYTHON TERMINAL COMMANDS 
 Below are few Python Terminal commands worth checking out:
@@ -173,6 +210,7 @@ Below are few Python Terminal commands worth checking out:
 - `where python`: Tells us the interpreter location of the Python executable in use (Particularly useful when multiple environments co-exist on a machine)
 - `python source_code_path` Executes the source code file. 
 - `python -m package.module` helps execute the module code instead of using `python package/module.py`. `-m` gives you a way to execute the file as a module. This way \_\_name\_\_  gives main instead of module name.
+  The command `python -m PACKAGE.MODULE` runs the module as a part of its package, setting \_\_package\_\_ correctly and enabling relative imports.
 - `python -c "<CODE WRAPPED IN STRINGS>"` executes the python code directly.
 
 ## Code Organisation/Run

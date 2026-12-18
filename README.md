@@ -15,9 +15,6 @@ My notes are intentionally concise.
 While learning, I first work through the material and then reconstruct what I remember in my own words. The resulting notes focus on the concepts and mental models that I want to retain rather than attempting to reproduce the source material.
 More detailed examples, references, and intermediate material may remain in my personal knowledge base.
 
-Lets Fix the DEFFERED CONCEPTS
-
-GO OVER ALL THE EXECUTION CHECKLIST AGAIN AND CHECK EVERYTHING IS PROPERLY INITIALISED
 
 ## Structure
 Each area has its own organization depending on the nature of the subject.
